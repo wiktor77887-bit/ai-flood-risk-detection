@@ -41,7 +41,7 @@ flowchart LR
 | Loss | binary cross-entropy + Dice |
 | Optimiser | Adam, learning rate 3·10⁻⁴ with warm-up and cosine decay |
 | Augmentation | flips and rotations |
-| Training | 95 epochs, about 125 hours, GPU with mixed precision |
+| Training | early stopping after 75 epochs (best validation loss at epoch 50), GPU with mixed precision |
 
 Splitting by city rather than by random tiles avoids leakage: neighbouring tiles of the same district look almost identical, so a random split would inflate the score. Validating on a city the model never saw tests whether it learned the shape of buildings or just the layout of the training cities.
 
@@ -134,6 +134,8 @@ The trained weights (`best_model.pth`, U-Net / ResNet34, ~290 MB) are published 
 
 **Download:** [best_model.pth (v1.0)](https://github.com/wiktor77887-bit/ai-flood-risk-detection/releases/download/v1.0/best_model.pth)
 
+SHA-256: `32200518233327128b81a6807079746a7bb5ec4eebfefb79e5a879454911e067`
+
 Download it and put it in the repository root (all scripts and the app look for `best_model.pth` there). With the model you can skip training and go straight to evaluation and simulation.
 
 ## Data
@@ -146,7 +148,7 @@ No data is included in the repository (the rasters for the four cities take abou
 |---|---|---|
 | NMPT, digital surface model, 0.5 m | [geoportal.gov.pl](https://www.geoportal.gov.pl) → *Pobieranie danych* → NMPT (Arc/Info ASCII `.asc` sheets) or WCS `https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel` | `NMPT_POZNAN_CALOSC.tif`, `NMPT_BYDGOSZCZ_CALOSC.tif`, `NMPT_WROCLAW_CALOSC.tif`, `NMPT_WARSZAWA_CALOSC.tif` (sheets merged into one GeoTIFF per city, EPSG:2180, e.g. with QGIS *Merge* or `gdal_merge.py`) |
 | NMT, digital terrain model | WCS `https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMT/GRID1/WCS/DigitalTerrainModel` | downloaded automatically by `grunt_vs_nmt.py` and `baseline_ndsm.py` |
-| BDOT10k, building footprints (layer `OT_BUBD_A`) | [opendata.geoportal.gov.pl/bdot10k](https://opendata.geoportal.gov.pl/bdot10k/) (GML package per county, *powiat*) | rasterised by `rasteryzacja.py` into `idealna_maska_budynkow.tif` (Poznań), `idealna_maska_budynkow_bydgoszcz.tif`, `WROCLAW_maska_budynkow.tif`, `WARSZAWA_maska_budynkow.tif` |
+| BDOT10k, building footprints (layer `OT_BUBD_A`) | [geoportal.gov.pl: BDOT10k](https://www.geoportal.gov.pl/pl/dane/baza-danych-obiektow-topograficznych-bdot10k/) (GML package per county, *powiat*: `https://opendata.geoportal.gov.pl/bdot10k/schemat2021/<voivodeship>/<county TERYT>_GML.zip`) | rasterised by `rasteryzacja.py` into `idealna_maska_budynkow.tif` (Poznań), `idealna_maska_budynkow_bydgoszcz.tif`, `WROCLAW_maska_budynkow.tif`, `WARSZAWA_maska_budynkow.tif` |
 
 `krakow_test.py` downloads the NMPT sheets and BDOT10k for the Kraków test area by itself.
 

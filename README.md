@@ -24,7 +24,7 @@ flowchart LR
 2. **Building segmentation.** A U-Net with a ResNet34 encoder takes the DSM as a single-channel image and outputs a building probability for every pixel.
 3. **Ground estimate.** Buildings and vegetation are removed from the DSM to approximate the bare ground the water flows over.
 4. **Flood simulation.** Starting from the river's normal level, the water rises in 10 cm steps. At each step, every area below the water level that is connected to the river is flooded (flood-fill from the river channel).
-5. **Impact.** For each step the pipeline counts the flooded area and the flooded buildings, split by water depth at the building: below 0.5 m, 0.5–1.5 m, and 1.5 m or more. The result is a table and an animated map.
+5. **Impact.** For each step the pipeline counts the flooded area and the flooded buildings, split by water depth at the building: below 0.5 m, 0.5 to 1.5 m, and 1.5 m or more. The result is a table and an animated map.
 
 ## Building segmentation
 
@@ -33,7 +33,7 @@ flowchart LR
 | | |
 |---|---|
 | Labels | official building footprints (BDOT10k) rasterised onto the DSM grid |
-| Tiles | 256 × 256 px (128 × 128 m), heights normalised with the city's 2nd–98th percentiles |
+| Tiles | 256 × 256 px (128 × 128 m), heights normalised with the city's 2nd and 98th percentiles |
 | Training cities | Poznań, Bydgoszcz, Wrocław |
 | Validation city | Warszawa (model selection) |
 | Test city | Kraków, used only once for the final evaluation |
@@ -53,7 +53,7 @@ Splitting by city rather than by random tiles avoids leakage: neighbouring tiles
 | Warszawa | validation | 84.6% | 91.7% |
 | Kraków | test (unseen) | 80.0% | 88.9% |
 
-On Kraków, a city used neither for training nor for model selection, IoU is 5.8–9.8 percentage points lower than on the training cities. A simple nDSM-height threshold reaches at most 49.7% IoU on the same Kraków tiles.
+On Kraków, a city used neither for training nor for model selection, IoU is 5.8 to 9.8 percentage points lower than on the training cities. A simple nDSM-height threshold reaches at most 49.7% IoU on the same Kraków tiles.
 
 <p align="center"><img src="docs/training_curves.png" alt="Training and validation loss and IoU" width="820"></p>
 
@@ -72,7 +72,7 @@ The two curves almost overlap. Over the whole range from 0 to 8 m of water rise,
 | Wrocław | 5.1 pp |
 | Warszawa (validation) | 1.7 pp |
 
-On average the difference is 0.4–1.4 pp, depending on the city.
+On average the difference is 0.4 to 1.4 pp, depending on the city.
 
 pp = percentage points. The curves also show where each city is vulnerable: in the Wrocław frame the jump comes at +5.5 m, in Poznań at +6.5 m and in Warszawa at +6.9 m, while in Bydgoszcz flooding grows gradually.
 

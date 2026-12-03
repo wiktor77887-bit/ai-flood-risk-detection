@@ -1,0 +1,71 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# --- Secrets / credentials ---
+.env
+.env.*
+.streamlit/secrets.toml
+secrets.toml
+*secret*
+*.pem
+*.key
+
+# --- Model weights (published as a GitHub Release) ---
+*.pth
+*.pt
+*.ckpt
+
+# --- Raster / vector input data (download from the sources listed in README) ---
+*.tif
+*.tiff
+*.asc
+*.npy
+*.npz
+*.aux.xml
+*.zip
+*.gml
+*.gfs
+*_BUBD_A.xml
+NMPT_PLIKI_*/
+NMT_PLIKI_*/
+BDOT10k_*/
+patches/
+patches_*.json
+warszawa_nmpt_meta.json
+
+# --- Caches ---
+cache_wcs/
+cache_nmt_*/
+.cache*/
+.cache_*/
+.cache_warszawa_nmpt/
+
+# --- Generated results ---
+gify/
+kraje/
+grunt_nmt/
+wyniki_*/
+wody_*/
+poprawki_promotor/fig/
+poprawki_promotor/*.csv
+poprawki_promotor/*.txt
+*_wynik*.txt
+daty_nalotow.txt
+daty_raw_*.txt
+diagnoza_modelu.png
+training_history.png
+/*.gif
+/*.png
+_archiwum/
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.qgz

@@ -9,8 +9,8 @@ oraz prog: najwiekszy skok liczby zalanych budynkow miedzy kolejnymi krokami co 
 animacja_miasto.py nie jest zmieniany: prog podajemy jawnie przez am.flooded_buildings(..., frac=...).
 Najpierw sprawdza, czy dla 0.15 wychodza liczby z publikacji; jesli nie - przerywa.
 
-Uruchom:  python poprawki_promotor/wrazliwosc_ring.py
-Wynik:    poprawki_promotor/wrazliwosc_ring.csv, poprawki_promotor/wrazliwosc_ring_krzywe.csv
+Uruchom:  python extra_analyses/wrazliwosc_ring.py
+Wynik:    extra_analyses/wrazliwosc_ring.csv, extra_analyses/wrazliwosc_ring_krzywe.csv
 """
 import csv
 import os

@@ -51,9 +51,9 @@ kraje/
 grunt_nmt/
 wyniki_*/
 wody_*/
-poprawki_promotor/fig/
-poprawki_promotor/*.csv
-poprawki_promotor/*.txt
+extra_analyses/fig/
+extra_analyses/*.csv
+extra_analyses/*.txt
 *_wynik*.txt
 daty_nalotow.txt
 daty_raw_*.txt

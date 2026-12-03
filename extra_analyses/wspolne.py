@@ -1,5 +1,5 @@
 """
-wspolne.py - wspolne ustawienia skryptow w poprawki_promotor/.
+wspolne.py - wspolne ustawienia skryptow w extra_analyses/.
 
 Skrypty uruchamia sie z dowolnego miejsca; przechodza do folderu repozytorium (tam gdzie NMPT_*.tif),
 zeby sciezki wzgledne byly takie same jak w wyniki_symulacji.py / gify_miasta.py.

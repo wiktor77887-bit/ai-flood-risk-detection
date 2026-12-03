@@ -16,9 +16,9 @@ odtwarzamy tu w pamieci tymi samymi krokami co precompute.py (czyszczenie, przyc
 normalizacja p2-p98, filtr) i raster_pelny.py (zapis do uint16). Nic nie jest zapisywane obok .npy.
 Kontrola: liczba kafelkow, ktore przechodza filtr, musi byc rowna liczbie kafelkow w patches_krakow_nmt.npy.
 
-Uruchom:  python poprawki_promotor/tlo_krakow.py
-Wynik:    poprawki_promotor/tlo_krakow.txt (jedna liczba: sredni % pikseli),
-          poprawki_promotor/tlo_krakow_szczegoly.txt (kontrole i pozostale miasta)
+Uruchom:  python extra_analyses/tlo_krakow.py
+Wynik:    extra_analyses/tlo_krakow.txt (jedna liczba: sredni % pikseli),
+          extra_analyses/tlo_krakow_szczegoly.txt (kontrole i pozostale miasta)
 """
 import json
 import os

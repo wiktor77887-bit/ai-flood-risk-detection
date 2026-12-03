@@ -14,8 +14,8 @@ skrypt sprawdza to i przerywa, jesli cos sie nie zgadza.
   fig_klasy_glebokosci.png    Fig. 7 (z gify/krzywa_<miasto>_model.csv)
   fig_grunt_nmt.png           Fig. 8 (mapa i histogram liczone od nowa, krzywe z grunt_nmt/krzywa_<miasto>.csv)
 
-Uruchom:  python poprawki_promotor/rysunki_druk.py [--tylko kafelki klatki kraje maski krzywe grunt]
-Wynik:    poprawki_promotor/fig/
+Uruchom:  python extra_analyses/rysunki_druk.py [--tylko kafelki klatki kraje maski krzywe grunt]
+Wynik:    extra_analyses/fig/
 """
 import argparse
 import csv
